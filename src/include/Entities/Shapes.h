@@ -24,3 +24,9 @@ class Jshape : public Tetromino {
         Jshape();
         void rotate() override;
 };
+
+class Tshape: public Tetromino {
+    public:
+        Tshape();
+        void rotate() override;
+};

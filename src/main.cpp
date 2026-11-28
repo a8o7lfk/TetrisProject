@@ -12,7 +12,7 @@ int main() {
     char button;
     system("cls");
     Board board(10, 20); // stworzenie obiektu, board 10x20 
-    Tetromino* currentPiece = new Oshape(); // stworzenie nowego wskaznika(currentPiece) typu Tetromino i wydzielenie pamieci
+    Tetromino* currentPiece = new Tshape();; // stworzenie nowego wskaznika(currentPiece) typu Tetromino i wydzielenie pamieci
     
     while (true) {
         board.draw(currentPiece);
@@ -40,12 +40,12 @@ int main() {
         if (!(board.isCollision(currentPiece, 0, 1))) {
             currentPiece->move(0, 1);
         } else {
-            int r = std::rand() % 4;
+            int r = std::rand() % 5;
             board.lockPiece(currentPiece);
             board.clearLines();
             delete currentPiece;
             if (r == 0) {
-                currentPiece = new Oshape();
+                currentPiece = new Tshape();
             }
             else if (r == 1) {
                 currentPiece = new Ishape();
@@ -55,7 +55,8 @@ int main() {
             }
             else if (r == 3)
                 currentPiece = new Jshape();
-            
+            else if (r == 4)
+                currentPiece = new Oshape();
         }
         button = ' ';
         Sleep(500);

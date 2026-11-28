@@ -74,3 +74,24 @@ void Jshape::rotate() {
         }
     }
 }
+
+Tshape::Tshape() {
+    for (int i = 0; i < 3; i++) {
+        matrix[1][i] = 1;
+    }
+    matrix[2][1] = 1;
+}
+
+void Tshape::rotate() {
+    int temp[4][4] = {0};
+    for (int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) {
+            temp[j][2 - i] = matrix[i][j];
+        }
+    }
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0 ; j < 4; j++) {
+            matrix[i][j] = temp[i][j];
+        }
+    }
+}
