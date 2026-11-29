@@ -95,3 +95,48 @@ void Tshape::rotate() {
         }
     }
 }
+
+Sshape::Sshape() {
+    for(int j = 1; j < 3; j++) {
+        matrix[0][j] = 1;
+    }
+    for (int j = 0; j < 2; j++) {
+        matrix[1][j] = 1;
+    }
+}
+void Sshape::rotate() {
+    int temp[4][4] = {0};
+    for (int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) {
+            temp[j][2 - i] = matrix[i][j];
+        }
+    }
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0 ; j < 4; j++) {
+            matrix[i][j] = temp[i][j];
+        }
+    }
+}
+
+Zshape::Zshape() {
+    for (int j = 0; j < 2; j++) {
+        matrix[1][j] = 1;
+    }
+    for (int j = 1; j < 3; j++) {
+        matrix[2][j] = 1;
+    }
+}
+
+void Zshape::rotate() {
+    int temp[4][4] = {1};
+    for (int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) {
+            temp[j][2 - i] = matrix[i][j];
+        }
+    }
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0 ; j < 4; j++) {
+            matrix[i][j] = temp[i][j];
+        }
+    }
+}

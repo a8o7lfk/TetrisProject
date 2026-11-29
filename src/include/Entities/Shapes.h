@@ -30,3 +30,15 @@ class Tshape: public Tetromino {
         Tshape();
         void rotate() override;
 };
+
+class Sshape: public Tetromino {
+    public:
+        Sshape();
+        void rotate() override;
+};
+
+class Zshape: public Tetromino {
+    public:
+        Zshape();
+        void rotate() override;
+};
