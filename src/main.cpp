@@ -47,7 +47,7 @@ int main() {
         }
         if (button == 's') {
             if (!(board.isCollision(currentPiece, 0, 1)))
-                currentPiece->move(0, 2);
+                currentPiece->move(0, 1);
         }
 
         if (!(board.isCollision(currentPiece, 0, 1))) {
