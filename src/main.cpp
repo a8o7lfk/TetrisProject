@@ -1,6 +1,6 @@
 #include "include/Entities/Board.h"
-#include <stdlib.h>
 #include <windows.h>
+#include <iostream>
 #include "include/Entities/Shapes.h"
 #include <conio.h> // nie dziala na linux :,-(
 #include <cstdlib> // generatory radnomowych liczb na podstawie czasu
@@ -15,9 +15,18 @@ int main() {
     Tetromino* currentPiece = new Zshape();; // stworzenie nowego wskaznika(currentPiece) typu Tetromino i wydzielenie pamieci
     
     while (true) {
+        if (board.isCollision(currentPiece, 0, 0)) {
+            system("cls");
+            std::cout << "Game Over";
+            delete currentPiece;
+            break; 
+        }
+
         board.draw(currentPiece);
+
         if (_kbhit())
             button = _getch();
+
         if (button == 'a') {
             if (!(board.isCollision(currentPiece, -1, 0)))
                 currentPiece->move(-1, 0);
@@ -36,11 +45,15 @@ int main() {
                 currentPiece->rotate();
             }
         }
+        if (button == 's') {
+            if (!(board.isCollision(currentPiece, 0, 1)))
+                currentPiece->move(0, 2);
+        }
 
         if (!(board.isCollision(currentPiece, 0, 1))) {
             currentPiece->move(0, 1);
         } else {
-            int r = std::rand() % 6;
+            int r = std::rand() % 7;
             board.lockPiece(currentPiece);
             board.clearLines();
             delete currentPiece;

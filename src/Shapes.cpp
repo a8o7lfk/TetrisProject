@@ -128,7 +128,7 @@ Zshape::Zshape() {
 }
 
 void Zshape::rotate() {
-    int temp[4][4] = {1};
+    int temp[4][4] = {0};
     for (int i = 0; i < 3; i++) {
         for(int j = 0; j < 3; j++) {
             temp[j][2 - i] = matrix[i][j];

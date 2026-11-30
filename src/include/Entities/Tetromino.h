@@ -5,6 +5,7 @@ class Tetromino {
         int x, y;
         int matrix[4][4];
     public:
+        // metody 
         int getX() {
             return x;
         }
@@ -13,13 +14,15 @@ class Tetromino {
             return y;
         }
         
-        int getMatrix(int x, int y) {
+        int getMatrix(int row, int col) {
             return matrix[x][y];
         }
-
-        Tetromino(int x = 3, int y = 0);
-        virtual ~Tetromino() {} //polimorfizm
-
+        
         void move(int dx, int dy);
         virtual void rotate() = 0;
+
+        Tetromino(int x = 3, int y = 0); // polozenie figury na BOARD
+        virtual ~Tetromino() {} //polimorfizm
+
+        
 };

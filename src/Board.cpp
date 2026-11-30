@@ -34,16 +34,14 @@ void Board::clearLines() {
             for (int k = i; k > 0; k--) {
                 for (int j = 0; j < width; j++) {
                     grid[k][j] = grid[k-1][j];
-                    
                 }
             }
-            i++;
+            i++; // bo pierwszy for pomija wiersz ktory wlasnie upadl do dolu
             for (int j = 0; j < width; j++) {
                 grid[0][j] = 0;
             }
         }
     }
-    
 }
 void Board::lockPiece(Tetromino* piece) {
     for (int i = 0; i < 4; i++) {
@@ -63,7 +61,7 @@ bool Board::isCollision(Tetromino* piece, int dx, int dy) {
                 continue;
             }
             if (piece->getMatrix(i, j) == 1) {
-                int future_x = piece->getX() + j + dx;
+                int future_x = piece->getX() + j + dx; //getX() to zawsze lewy gorny rog bo od niego rysujemy matrice[i][j]
                 int future_y = piece->getY() + i + dy;
                 if (future_x < 0 || future_x >= width || future_y >= height)
                     return true; 
@@ -74,6 +72,7 @@ bool Board::isCollision(Tetromino* piece, int dx, int dy) {
     }
     return false;
 }
+// TODO dokonczyc tlumaczenie dla siebie 
 void Board::draw(Tetromino* piece) {
     bool isPiece = false;
     std::cout << "\x1B[H";
