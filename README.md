@@ -1,6 +1,6 @@
 # Tetris w konsoli (C++)
 
-Prosta konsolowa wersja Tetrisa napisana w C++ w ramach nauki programowania obiektowego. Projekt nie korzysta z żadnych zewnętrznych bibliotek graficznych (typu SFML czy ncurses) – cała plansza jest rysowana w terminalu za pomocą zwykłych znaków ASCII i kodów ANSI.
+Prosta konsolowa wersja Tetrisa napisana w C++ w ramach nauki programowania obiektowego. Projekt nie korzysta z żadnych zewnętrznych bibliotek graficznych – cała plansza jest rysowana w terminalu za pomocą zwykłych znaków ASCII i kodów ANSI.
 
 ## Jak to wygląda w terminalu
 
@@ -12,7 +12,7 @@ Plansza ma wymiary 10x20, a poszczególne elementy są oznaczone tak:
 
 ## Sterowanie
 
-Gra działa w trybie *raw* terminala (nie trzeba klikać Entera po każdym ruchu). Steruje się klasycznie na **małych literach**:
+Gra działa w trybie *raw* terminala. Steruje się klasycznie na **małych literach**:
 * `a` – ruch w lewo
 * `d` – ruch w prawo
 * `s` – przyspieszenie spadania
