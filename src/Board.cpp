@@ -1,6 +1,5 @@
 #include "include/Entities/Board.h"
 #include <iostream> 
-#include <windows.h>
 #include "include/Entities/Tetromino.h"
 
 Board::Board(int w, int h) : width(w), height(h) {
@@ -72,10 +71,10 @@ bool Board::isCollision(Tetromino* piece, int dx, int dy) {
     }
     return false;
 }
-// TODO dokonczyc tlumaczenie dla siebie 
+
 void Board::draw(Tetromino* piece) {
     bool isPiece = false;
-    std::cout << "\x1B[H";
+    std::cout << "\x1B[H"; // kursor w lewy gorny rog konsoli
     for (int i = 0; i < height; i++) {
         std::cout << "#";
 

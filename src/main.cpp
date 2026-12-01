@@ -1,22 +1,28 @@
 #include "include/Entities/Board.h"
-#include <windows.h>
-#include <iostream>
 #include "include/Entities/Shapes.h"
-#include <conio.h> // nie dziala na linux :,-(
+
+#include <iostream>
 #include <cstdlib> // generatory radnomowych liczb na podstawie czasu
 #include <ctime>
-
+#include <thread> // sleep_for 
+#include <chrono> // std::chrono::milliseconds 
+#include <termios.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <cstdio>
 
 int main() {
     srand(time(NULL)); // inicjalizacja generatora
     char button;
-    system("cls");
+
     Board board(10, 20); // stworzenie obiektu, board 10x20 
-    Tetromino* currentPiece = new Zshape();; // stworzenie nowego wskaznika(currentPiece) typu Tetromino i wydzielenie pamieci
-    
+    Tetromino* currentPiece = new Zshape(); // stworzenie nowego wskaznika(currentPiece) typu Tetromino i wydzielenie pamieci
+
+    std::cout << "\033[2J\033[H"; // oczyszczenie konsoli i przemieszczenie kursoru w lewy gorny rog 
+
     while (true) {
         if (board.isCollision(currentPiece, 0, 0)) {
-            system("cls");
+            std::cout << "\033[2J"; 
             std::cout << "Game Over";
             delete currentPiece;
             break; 
@@ -73,10 +79,7 @@ int main() {
                 currentPiece = new Zshape();
         }
         button = ' ';
-        Sleep(500);
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }
-    
-
-    return 0;
 }
 
