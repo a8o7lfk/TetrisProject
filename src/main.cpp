@@ -2,36 +2,60 @@
 #include "include/Entities/Shapes.h"
 
 #include <iostream>
+
 #include <cstdlib> // generatory radnomowych liczb na podstawie czasu
 #include <ctime>
+
 #include <thread> // sleep_for 
 #include <chrono> // std::chrono::milliseconds 
+
 #include <termios.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <cstdio>
 
+struct termios orig_termios; // zapisujemy oryginalne ustawienia konsoli 
+int orig_flags;
+
+void enableRawMode() {
+    tcgetattr(STDIN_FILENO, &orig_termios); // terminal control get attributes(czytaj ustawienia klawiatury a potem wklej ich do zmiennej orig_termios)
+    struct termios raw = orig_termios; // kopia ustawien
+
+    raw.c_lflag &= ~(ICANON | ECHO); // flagi odpowiadajace: ICANON(naciskanie enter), echo(litery nie wyswietlaja sie na ekranie)
+    tcsetattr(STDIN_FILENO, TCSANOW, &raw); // uzywamy ustawienia ktore wlasnie skonfigurowalismy 
+
+    orig_flags = fcntl(STDIN_FILENO, F_GETFL, 0); // analog _kbhit() ustawia ten tryb "nieblokujacy"
+    fcntl(STDIN_FILENO, F_SETFL, orig_flags | O_NONBLOCK); // analog _kbhit()
+}
+
+void disableRawMode() {
+    tcsetattr(STDIN_FILENO, TCSANOW, &orig_termios);
+    fcntl(STDIN_FILENO, F_SETFL, orig_flags);
+}
+
 int main() {
-    srand(time(NULL)); // inicjalizacja generatora
-    char button;
+    srand(time(NULL)); // inicjalizacja generatora liczb losowych
+    char button = ' ';
 
     Board board(10, 20); // stworzenie obiektu, board 10x20 
-    Tetromino* currentPiece = new Zshape(); // stworzenie nowego wskaznika(currentPiece) typu Tetromino i wydzielenie pamieci
+    Tetromino* currentPiece = new Zshape(); // stworzenie nowego wskaznika(na figure) typu Tetromino i wydzielenie pamieci
 
+    enableRawMode();
     std::cout << "\033[2J\033[H"; // oczyszczenie konsoli i przemieszczenie kursoru w lewy gorny rog 
 
     while (true) {
         if (board.isCollision(currentPiece, 0, 0)) {
-            std::cout << "\033[2J"; 
-            std::cout << "Game Over";
+            std::cout << "\033[2J\033[HGame Over\n";
             delete currentPiece;
             break; 
         }
 
         board.draw(currentPiece);
 
-        if (_kbhit())
-            button = _getch();
+        int ch = getchar();
+        if (ch != EOF) {
+            button = static_cast<char>(ch);
+        }
 
         if (button == 'a') {
             if (!(board.isCollision(currentPiece, -1, 0)))
@@ -81,5 +105,7 @@ int main() {
         button = ' ';
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }
+    disableRawMode();
+    return 0;
 }
 

@@ -1,6 +1,7 @@
 #include "include/Entities/Board.h"
-#include <iostream> 
 #include "include/Entities/Tetromino.h"
+
+#include <iostream> 
 
 Board::Board(int w, int h) : width(w), height(h) {
     grid = new int*[height];
@@ -73,15 +74,15 @@ bool Board::isCollision(Tetromino* piece, int dx, int dy) {
 }
 
 void Board::draw(Tetromino* piece) {
-    bool isPiece = false;
+    int px = piece->getX();
+    int py = piece->getY();
     std::cout << "\x1B[H"; // kursor w lewy gorny rog konsoli
     for (int i = 0; i < height; i++) {
         std::cout << "#";
 
         for (int j = 0; j < width; j++) {
             bool isPiece = false;
-            int px = piece->getX();
-            int py = piece->getY();
+
 
             if (j >= px && j < px + 4 && i >= py && i < py + 4)  {
                 if (piece->getMatrix(i - py, j - px) == 1) {
@@ -94,10 +95,8 @@ void Board::draw(Tetromino* piece) {
             else if (grid[i][j] != 0) {
                 std::cout << "X";
             }
-            else if (grid[i][j] == 0)
+            else
                 std::cout << ".";
-            else    
-                std::cout << "#";
 
         }
         std::cout << "#";
@@ -107,4 +106,5 @@ void Board::draw(Tetromino* piece) {
     for (int j = 0; j < width + 2; j++) {
         std::cout << "#";
     }
+    std::cout << "\n";
 }

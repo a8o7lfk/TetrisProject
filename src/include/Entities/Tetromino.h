@@ -15,14 +15,12 @@ class Tetromino {
         }
         
         int getMatrix(int row, int col) {
-            return matrix[x][y];
+            return matrix[row][col];
         }
         
         void move(int dx, int dy);
         virtual void rotate() = 0;
 
         Tetromino(int x = 3, int y = 0); // polozenie figury na BOARD
-        virtual ~Tetromino() {} //polimorfizm
-
-        
+        virtual ~Tetromino() {} //polimorfizm      
 };
